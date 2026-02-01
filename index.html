@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f7cfd8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .buttons {
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #ff5c8d;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+    }
+
+    #no {
+      background: #e5e5e5;
+      color: #333;
+      left: 50%;
+      transform: translateX(20%);
+      transition:
+        left 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        top 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .celebration {
+      display: none;
+    }
+
+    .celebration img {
+      width: 180px;
+      margin-bottom: 15px;
+    }
+
+    .celebration p {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ff5c8d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="emoji">🐻❤️</div>
+    <h1>Baba will you be my valentine?</h1>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="celebration" id="celebration">
+      <img
+        src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzQ1ZGVhNmQ2NmE5NzY3NDU0NmNlOTI3OGQzOTk0ZGY3ZmE4Y2M1ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26BRv0ThflsHCqDrG/giphy.gif"
+        alt="Funny celebration"
+      />
+      <p>😂 Haha! You’re officially trapped</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const buttons = document.getElementById("buttons");
+    const celebration = document.getElementById("celebration");
+
+    const isTouchDevice =
+      window.matchMedia("(pointer: coarse)").matches;
+
+    function moveNoButton() {
+      const containerRect = buttons.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width;
+      const maxY = containerRect.height - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    if (isTouchDevice) {
+      noBtn.addEventListener("click", moveNoButton);
+    } else {
+      noBtn.addEventListener("mouseenter", moveNoButton);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      buttons.style.display = "none";
+      celebration.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
